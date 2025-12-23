@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currency Converter</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,700;1,300&family=Poppins:wght@400;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(90deg, #e0d0f5 80%, #d9c7f2 100%);
+      min-height: 100vh;
+      color: #2d2346;
+    }
+
+    nav {
+      font-family: 'Noto Sans', sans-serif;
+      font-weight: 900;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 22px;
+      background: #fff; /* Changed to solid white */
+      padding: 18px 32px;
+      border-radius: 0 0 18px 18px;
+      box-shadow: 0 2px 12px rgba(110,65,200,0.07);
+      max-width: 900px;
+      width: 100%;
+      margin: 32px auto 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    nav .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #5a3e85;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 32px;
+    }
+
+    nav ul li {
+      list-style: none;
+    }
+
+    nav li a {
+      text-decoration: none;
+      color: #2d2346;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 6px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    nav li a:hover {
+      background: #e3e6ff;
+      color: #6e41c8;
+    }
+
+    .container, .converter {
+      max-width: 900px; /* Match nav bar */
+      width: 100%;
+      margin: 32px auto 0 auto;
+      background: rgba(255,255,255,0.85);
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(110,65,200,0.08);
+      padding: 32px 28px 24px 28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .converter h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #5a3e85;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+    }
+
+    .converter form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      width: 100%;
+    }
+
+    .converter form label {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #4a2e6e;
+      margin-bottom: 6px;
+    }
+
+    .converter form input[type='number'],
+    .converter form select {
+      font-size: 1.08rem;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #d9c7f2;
+      background: #f8f1ff;
+      margin-bottom: 0;
+      transition: border 0.2s;
+    }
+
+    .converter form input[type='number']:focus,
+    .converter form select:focus {
+      border-color: #6e41c8;
+      outline: none;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 0;
+      font-size: 1.08rem;
+      background: linear-gradient(90deg, #d9c7f2 70%, #b7e3ff 100%);
+      color: #4a2e6e;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 2px 8px rgba(90,62,133,0.07);
+      transition: background 0.3s, transform 0.2s;
+      margin-top: 10px;
+    }
+
+    /* Style select with .btn for consistency */
+    select.btn {
+      width: auto;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, #d9c7f2 70%, #b7e3ff 100%);
+      color: #4a2e6e;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      box-shadow: 0 2px 8px rgba(90,62,133,0.07);
+      cursor: pointer;
+      font-size: 1.08rem;
+      margin-top: 0;
+      margin-left: 8px;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    select.btn:focus {
+      outline: none;
+      background: linear-gradient(90deg, #c2aceb 70%, #a3d6f7 100%);
+    }
+
+    .output {
+      max-width: 900px; /* Match nav bar */
+      width: 100%;
+      margin: 18px auto 0 auto;
+      padding: 24px 18px;
+      background: linear-gradient(135deg, #f8f1e8 60%, #e3e6ff 100%);
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(80, 60, 120, 0.12), 0 1.5px 6px rgba(80,60,120,0.08);
+      border: 1.5px solid rgba(180, 160, 220, 0.18);
+      animation: fadeIn 0.4s ease-in-out;
+      position: relative;
+      z-index: 2;
+    }
+
+    .output h3 {
+      font-size: 1.3rem;
+      margin-bottom: 18px;
+      color: #5a3e85;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .output table {
+      width: 100%; /* Fill output container */
+      margin: 0 auto;
+      border-collapse: collapse;
+      background: rgba(255,255,255,0.85);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(90,62,133,0.07);
+    }
+
+    .output th, .output td {
+      padding: 12px 10px;
+      text-align: center;
+      border-bottom: 1px solid #e0e0e0;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+
+    .output th {
+      background: linear-gradient(90deg, #d9c7f2 80%, #b7e3ff 100%);
+      color: #3d2c5c;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .output tr:hover td {
+      background: rgba(215, 200, 255, 0.18);
+    }
+
+    .output tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Search box styling */
+    #currencySearch {
+      margin-bottom: 16px;
+      padding: 8px 14px;
+      width: 70%;
+      border-radius: 8px;
+      border: 1px solid #d9c7f2;
+      font-size: 1rem;
+      background: #f8f1ff;
+      transition: border 0.2s;
+    }
+    #currencySearch:focus {
+      border-color: #6e41c8;
+      outline: none;
+    }
+
+    /* Fade-in animation for smooth appearance */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Background decorative chart canvas */
+    #bgChart {
+      position: fixed;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      z-index: 0;
+      opacity: 0.14;
+      filter: blur(8px) contrast(1.02);
+      pointer-events: none;
+      border-radius: 10px;
+      width: 1400px;
+      height: 420px;
+    }
+
+    /* Ensure main UI sits above the canvas */
+    nav, .converter, .output {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 900px) {
+      nav, .container, .converter, .output {
+        max-width: 98vw;
+        width: 98vw;
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+      #bgChart {
+        width: 1100px;
+        height: 340px;
+      }
+      .output table {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+    @media (max-width: 600px) {
+      nav, .container, .converter {
+        max-width: 100vw;
+        padding: 8px 2vw;
+      }
+      #bgChart {
+        width: 700px;
+        height: 200px;
+      }
+    }
+
+    .table-controls {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .table-btn {
+      width: 50%;
+      min-width: 120px;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, #d9c7f2 70%, #b7e3ff 100%);
+      color: #4a2e6e;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      box-shadow: 0 2px 8px rgba(90,62,133,0.07);
+      cursor: pointer;
+      font-size: 1.08rem;
+      transition: background 0.3s, transform 0.2s, border 0.2s;
+      margin-top: 0;
+    }
+
+    .table-btn:focus {
+      outline: none;
+      background: linear-gradient(90deg, #c2aceb 70%, #a3d6f7 100%);
+      border: 1.5px solid #6e41c8;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+  <h2 class="logo">MyCurrencyConverter</h2>
+  <ul>
+    <li><a href="#">Home</a></li>
+    <li><a href="#">About Us</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+ <section class="converter">
+  <h2> Currency Convert Karlee! :</h2>
+  <form>
+    <label for="quantity"> Enter the Amount:</label>
+    <input type="number" name="quantity" id="quantity" required>
+
+    <label for="currency"> Select a Base Currency :</label>
+    <select name="currency" id="currency">
+      <option value="USD">US Dollar</option>
+      <option value="INR">Indian Rupee</option>
+      <option value="EUR">Euro</option>
+      <option value="GBP">British Pound</option>
+      <option value="JPY">Japanese Yen</option>
+      <option value="KRW">South Korean Won</option>
+      <option value="ZAR">South African Rand</option> 
+    </select>
+
+    <button class="btn">Submit</button>
+  </form>
+
+  <!-- ✅ Output section directly below the button -->
+  <div class="output" style="display:none; margin-top:10px;">
+    <h3>Converted Values</h3>
+    <div class="table-controls">
+      <input 
+        type="text" 
+        id="currencySearch" 
+        placeholder="Search currency..." 
+        class="btn table-btn"
+      >
+      <select id="currencySort" class="btn table-btn">
+        <option value="">Sort by</option>
+        <option value="name">Currency Name (A-Z)</option>
+        <option value="code">Code (A-Z)</option>
+        <option value="valueAsc">Value (Low-High)</option>
+        <option value="valueDesc">Value (High-Low)</option>
+      </select>
+    </div>
+    <table border="1" cellpadding="10">
+      <thead>
+        <tr>
+          <th>Country</th>
+          <th>Code</th>
+          <th>Converted Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Results will be inserted here by JS -->
+      </tbody>
+    </table>
+  </div>
+</section>
+
+  <!-- ✅ Output section -->
+  <div class="output" style="display:none; margin-top:20px;">
+  <h3>Converted Values</h3>
+  <input 
+    type="text" 
+    id="currencySearch" 
+    placeholder="Search currency..." 
+    style="margin-bottom:16px; padding:8px 14px; width:60%; border-radius:8px; border:1px solid #d9c7f2; font-size:1rem;"
+  >
+  <table border="1" cellpadding="10">
+    <thead>
+      <tr>
+        <th>Currency</th>
+        <th>Code</th>
+        <th>Converted Value</th>
+      </tr>
+    </thead>
+    <tbody>
+     
+    </tbody>
+  </table>
+</div>
+
+  <script src="currencyCountryMap.js"></script>
+  <script src="main.js"></script>
+  <script>
+    // JavaScript for filtering the currency table
+    document.getElementById('currencySearch').addEventListener('input', function() {
+      const filter = this.value.toLowerCase();
+      const rows = document.querySelectorAll('.output tbody tr');
+      rows.forEach(row => {
+        const currency = row.cells[0].textContent.toLowerCase();
+        const code = row.cells[1].textContent.toLowerCase();
+        if (currency.includes(filter) || code.includes(filter)) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    });
+
+    // Sorting functionality
+    document.getElementById('currencySort').addEventListener('change', function() {
+      const rows = Array.from(document.querySelectorAll('.output tbody tr'));
+      const sortType = this.value;
+      let compareFn;
+
+      if (sortType === "name") {
+        compareFn = (a, b) => a.cells[0].textContent.localeCompare(b.cells[0].textContent);
+      } else if (sortType === "code") {
+        compareFn = (a, b) => a.cells[1].textContent.localeCompare(b.cells[1].textContent);
+      } else if (sortType === "valueAsc") {
+        compareFn = (a, b) => parseFloat(a.cells[2].textContent) - parseFloat(b.cells[2].textContent);
+      } else if (sortType === "valueDesc") {
+        compareFn = (a, b) => parseFloat(b.cells[2].textContent) - parseFloat(a.cells[2].textContent);
+      } else {
+        return;
+      }
+
+      rows.sort(compareFn);
+      const tbody = document.querySelector('.output tbody');
+      rows.forEach(row => tbody.appendChild(row));
+    });
+  </script>
+</body>
+</html>
